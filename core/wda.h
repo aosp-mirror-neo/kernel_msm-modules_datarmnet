@@ -11,7 +11,7 @@
 	#ifdef CONFIG_ARCH_KHAJE
 		#define TRACE_INCLUDE_PATH ../../../../../vendor/qcom/opensource/datarmnet/core
 	#else
-		#define TRACE_INCLUDE_PATH ../../../../vendor/qcom/opensource/monaco/datarmnet/core
+		#define TRACE_INCLUDE_PATH ../../msm-google-modules/datarmnet/core
 	#endif
 #elif defined(__arch_um__)
 	#define TRACE_INCLUDE_PATH ../../datarmnet/core
