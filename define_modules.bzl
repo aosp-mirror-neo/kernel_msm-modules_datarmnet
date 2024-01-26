@@ -34,11 +34,11 @@ def define_modules(target, variant):
                 ],
             },
         },
-        kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         deps = [
-            "//vendor/qcom/opensource/monaco/dataipa:{}_ipam".format(kernel_build_variant),
-            "//msm-kernel:all_headers",
-            "//vendor/qcom/opensource/monaco/dataipa:include_headers",
+            "//private/msm-google-modules/dataipa:{}_ipam".format(kernel_build_variant),
+            "//private/msm-google:all_headers",
+            "//private/msm-google-modules/dataipa:include_headers",
         ],
     )
 
@@ -66,15 +66,15 @@ def define_modules(target, variant):
         local_defines = [
             "RMNET_TRACE_INCLUDE_PATH={}/core".format(include_base),
         ],
-        kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         deps = [
             ":rmnet_core_headers",
             ":{}_rmnet_ctl".format(kernel_build_variant),
-            "//vendor/qcom/opensource/monaco/dataipa:{}_ipam".format(kernel_build_variant),
-            "//vendor/qcom/opensource/monaco/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
-            "//msm-kernel:all_headers",
-            "//vendor/qcom/opensource/monaco/dataipa:include_headers",
-            "//vendor/qcom/opensource/monaco/datarmnet-ext/mem:rmnet_mem_headers",
+            "//private/msm-google-modules/dataipa:{}_ipam".format(kernel_build_variant),
+            "//private/msm-google-modules/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
+            "//private/msm-google:all_headers",
+            "//private/msm-google-modules/dataipa:include_headers",
+            "//private/msm-google-modules/datarmnet-ext/mem:rmnet_mem_headers",
         ],
     )
 
