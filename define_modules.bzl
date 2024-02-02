@@ -1,9 +1,13 @@
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
-load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build/kernel/kleaf:kernel.bzl",
+     "ddk_module",
+     "kernel_module_group",
+)
 
 def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
     include_base = "../../../{}".format(native.package_name())
+    mod_list = []
 
     #The below will take care of the defconfig
     #include_defconfig = ":{}_defconfig".format(variant)
@@ -41,6 +45,7 @@ def define_modules(target, variant):
             "//private/msm-google-modules/dataipa:include_headers",
         ],
     )
+    mod_list.append("{}_rmnet_ctl".format(kernel_build_variant))
 
     ddk_module(
         name = "{}_rmnet_core".format(kernel_build_variant),
@@ -77,13 +82,19 @@ def define_modules(target, variant):
             "//private/msm-google-modules/datarmnet-ext/mem:rmnet_mem_headers",
         ],
     )
+    mod_list.append("{}_rmnet_core".format(kernel_build_variant))
+
+    kernel_module_group(
+        name = "{}_modules".format(kernel_build_variant),
+        srcs = mod_list,
+        visibility = [
+            "//private/devices/google:__subpackages__",
+        ],
+    )
 
     copy_to_dist_dir(
         name = "{}_modules_dist".format(kernel_build_variant),
-        data = [
-            "{}_rmnet_core".format(kernel_build_variant),
-            "{}_rmnet_ctl".format(kernel_build_variant),
-        ],
+        data = mod_list,
         dist_dir = "out/target/product/{}/dlkm/lib/modules/".format(target),
         flat = True,
         wipe_dist_dir = False,
