@@ -99,6 +99,7 @@ def define_modules(target, variant):
         srcs = mod_list,
         visibility = [
             "//private/devices/google:__subpackages__",
+            "//private/google-modules/soc/msm:__pkg__",
         ],
     )
 
